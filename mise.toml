@@ -1,0 +1,21 @@
+[tools]
+rust = "1.100"
+tombi = "latest"
+
+# Development and maintenance tasks
+[tasks.check]
+description = "Check the entire workspace"
+run = "cargo check --workspace"
+
+[tasks.build]
+description = "Build the entire workspace"
+run = "cargo build --workspace"
+
+[tasks.format]
+description = "Format the Rust workspace"
+run = "cargo fmt --all"
+
+[tasks.lint]
+description = "Lint the entire workspace"
+depends = ["check"]
+run = "cargo clippy --workspace --all-targets"
