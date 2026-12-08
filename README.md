@@ -60,10 +60,12 @@ mise install
 
 | Command | Description |
 | --- | --- |
-| `mise check` | Check the entire workspace |
-| `mise build` | Build the entire workspace |
-| `mise format` | Format the Rust workspace |
-| `mise lint` | Lint the entire workspace |
+| `just` | List available recipes |
+| `just check` | Check the entire workspace |
+| `just build` | Build the entire workspace |
+| `just fmt` | Format Rust and TOML files |
+| `just lint` | Lint Rust and TOML files |
+| `just clean` | Clean build artifacts |
 
 ### Running the CLI
 
