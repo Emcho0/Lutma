@@ -1,0 +1,33 @@
+# Catppuccin themes for Windows Terminal
+
+[[themes]]
+app_port = "wt"
+app_name = "Windows Terminal"
+app_type = "terminal"
+theme_name = "catppuccin"
+theme_variant = "mocha"
+port_url = "https://raw.githubusercontent.com/catppuccin/windows-terminal/main/mocha.json"
+
+[[themes]]
+app_port = "wt"
+app_name = "Windows Terminal"
+app_type = "terminal"
+theme_name = "catppuccin"
+theme_variant = "latte"
+port_url = "https://raw.githubusercontent.com/catppuccin/windows-terminal/main/latte.json"
+
+[[themes]]
+app_port = "wt"
+app_name = "Windows Terminal"
+app_type = "terminal"
+theme_name = "catppuccin"
+theme_variant = "frappe"
+port_url = "https://raw.githubusercontent.com/catppuccin/windows-terminal/main/frappe.json"
+
+[[themes]]
+app_port = "wt"
+app_name = "Windows Terminal"
+app_type = "terminal"
+theme_name = "catppuccin"
+theme_variant = "macchiato"
+port_url = "https://raw.githubusercontent.com/catppuccin/windows-terminal/main/macchiato.json"

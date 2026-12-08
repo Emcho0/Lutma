@@ -1,17 +1,13 @@
 use indicatif::{ProgressBar, ProgressStyle};
-use std::time::Duration;
 
-pub fn show_progress() {
-    let bar = ProgressBar::new(1000);
+pub fn show_progress(total: u64) -> ProgressBar {
+    let bar = ProgressBar::new(total);
+
     bar.set_style(
-        ProgressStyle::with_template("{spinner:.yellow} {bar:50.blue}")
+        ProgressStyle::with_template("{spinner:.cyan} {bar:20.blue} {pos}/{len}")
             .expect("Invalid progress bar template")
             .progress_chars("█░"),
     );
-    for _ in 0..100 {
-        bar.inc(10);
-        std::thread::sleep(Duration::from_millis(30));
-    }
 
-    bar.finish_and_clear();
+    bar
 }

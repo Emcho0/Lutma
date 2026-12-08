@@ -1,23 +1,39 @@
 use clap::{Parser, Subcommand};
+use std::process::ExitCode;
+
 mod commands;
 mod ui;
-use lutma_core::Numbers;
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Adds two numbers
-    Add {
-        #[arg(allow_negative_numbers = true)]
-        num1: i64,
-        #[arg(allow_negative_numbers = true)]
-        num2: i64,
+    /// Manage application themes
+    Theme {
+        #[arg(long, global = true)]
+        app: Option<String>,
+
+        #[command(subcommand)]
+        command: ThemeCommands,
     },
-    /// Subtracts two numbers
-    Sub {
-        #[arg(allow_negative_numbers = true)]
-        num1: i64,
-        #[arg(allow_negative_numbers = true)]
-        num2: i64,
+}
+
+#[derive(Subcommand)]
+enum ThemeCommands {
+    /// Install one or more themes
+    Add {
+        #[arg(value_name = "THEME[:VARIANT]", required = true)]
+        themes: Vec<String>,
+    },
+
+    /// Apply an installed theme
+    Apply {
+        #[arg(value_name = "THEME[:VARIANT]")]
+        theme: String,
+    },
+
+    /// Remove one or more installed themes
+    Remove {
+        #[arg(value_name = "THEME[:VARIANT]", required = true)]
+        themes: Vec<String>,
     },
 }
 
@@ -28,21 +44,30 @@ struct Cli {
     command: Commands,
 }
 
-fn main() {
+fn main() -> ExitCode {
     let args = Cli::parse();
 
     match args.command {
-        Commands::Add { num1, num2 } => {
-            let numbers = Numbers::new(num1, num2);
-            ui::status::show_status("Addition");
-            ui::progress::show_progress();
-            commands::addition::add(&numbers);
-        }
-        Commands::Sub { num1, num2 } => {
-            let numbers = Numbers::new(num1, num2);
-            ui::status::show_status("Subtraction");
-            ui::progress::show_progress();
-            commands::subtraction::sub(&numbers);
-        }
+        Commands::Theme { app, command } => match command {
+            ThemeCommands::Add { themes } => {
+                match commands::theme::add::add(app.as_deref(), &themes) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("Error: {error}");
+                        ExitCode::FAILURE
+                    }
+                }
+            }
+            // Do not run these commands below, they are not implemented
+            ThemeCommands::Apply { theme } => {
+                eprintln!("Application pending: {theme}");
+                ExitCode::FAILURE
+            }
+
+            ThemeCommands::Remove { themes } => {
+                eprintln!("Removal pending: {themes:?}");
+                ExitCode::FAILURE
+            }
+        },
     }
 }
