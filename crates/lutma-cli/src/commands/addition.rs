@@ -1,3 +1,5 @@
-pub fn add(a: i64, b: i64) -> i64 {
-    a + b
+use lutma_core::Numbers;
+
+pub fn add(numbers: &Numbers) {
+    println!("{}", numbers.add());
 }

@@ -1,15 +1,26 @@
 use clap::{Parser, Subcommand};
 mod commands;
+mod ui;
+use lutma_core::Numbers;
 
 #[derive(Subcommand)]
 enum Commands {
     /// Adds two numbers
-    Add(Numbers),
+    Add {
+        #[arg(allow_negative_numbers = true)]
+        num1: i64,
+        #[arg(allow_negative_numbers = true)]
+        num2: i64,
+    },
     /// Subtracts two numbers
-    Sub(Numbers),
+    Sub {
+        #[arg(allow_negative_numbers = true)]
+        num1: i64,
+        #[arg(allow_negative_numbers = true)]
+        num2: i64,
+    },
 }
 
-/// Simple program that has number addition and subtraction
 #[derive(Parser)]
 #[command(version, about, long_about = None)]
 struct Cli {
@@ -17,33 +28,21 @@ struct Cli {
     command: Commands,
 }
 
-#[derive(Parser, Debug)]
-struct Numbers {
-    /// First number
-    num1: i64,
-    /// Second number
-    num2: i64,
-}
-
 fn main() {
     let args = Cli::parse();
 
     match args.command {
-        Commands::Add(args) => {
-            println!(
-                "Sum of {} and {} is: {}",
-                args.num1,
-                args.num2,
-                commands::addition::add(args.num1, args.num2)
-            );
+        Commands::Add { num1, num2 } => {
+            let numbers = Numbers::new(num1, num2);
+            ui::status::show_status("Addition");
+            ui::progress::show_progress();
+            commands::addition::add(&numbers);
         }
-        Commands::Sub(args) => {
-            println!(
-                "Difference of {} and {} is: {}",
-                args.num1,
-                args.num2,
-                commands::subtraction::sub(args.num1, args.num2)
-            );
+        Commands::Sub { num1, num2 } => {
+            let numbers = Numbers::new(num1, num2);
+            ui::status::show_status("Subtraction");
+            ui::progress::show_progress();
+            commands::subtraction::sub(&numbers);
         }
     }
 }
