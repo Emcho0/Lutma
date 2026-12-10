@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/lutma-cli", "crates/lutma-core"]
+members = ["crates/lutma-cli", "crates/lutma-core", "crates/lutma-gui"]
 resolver = "3"
 
 [workspace.package]

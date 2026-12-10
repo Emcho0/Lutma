@@ -3,10 +3,7 @@ use lutma_core::theme::ThemeResult;
 #[cfg(target_os = "windows")]
 use {
     indicatif::{MultiProgress, ProgressBar, ProgressStyle},
-    lutma_core::theme::{
-        ThemeManager, ThemeRegistry,
-        windows_terminal::WindowsTerminal,
-    },
+    lutma_core::theme::{ThemeManager, ThemeRegistry, windows_terminal::WindowsTerminal},
     std::{
         collections::HashSet,
         thread,
@@ -33,9 +30,7 @@ pub fn add(app: Option<&str>, selectors: &[String]) -> ThemeResult<()> {
     for selector in selectors {
         let theme = registry
             .find(app, selector)
-            .ok_or_else(|| {
-                format!("Theme '{selector}' is not available for {app}")
-            })?;
+            .ok_or_else(|| format!("Theme '{selector}' is not available for {app}"))?;
 
         let name = theme.id();
 
@@ -49,16 +44,13 @@ pub fn add(app: Option<&str>, selectors: &[String]) -> ThemeResult<()> {
 
     let progress = MultiProgress::new();
 
-    let total = progress.add(
-        crate::ui::progress::show_progress(selected.len() as u64),
-    );
+    let total = progress.add(crate::ui::progress::show_progress(selected.len() as u64));
 
     // Display the progress bar before starting installations.
     total.enable_steady_tick(Duration::from_millis(80));
     total.force_draw();
 
-    let style = ProgressStyle::with_template("{spinner:.cyan} {msg}")?
-        .tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏ ");
+    let style = ProgressStyle::with_template("{spinner:.cyan} {msg}")?.tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏ ");
 
     let mut results = Vec::new();
 
@@ -82,9 +74,8 @@ pub fn add(app: Option<&str>, selectors: &[String]) -> ThemeResult<()> {
                 let worker_spinner = spinner.clone();
 
                 let worker = scope.spawn(move || {
-                    let result =
-                        WindowsTerminal::add_theme(std::slice::from_ref(theme))
-                            .map_err(|error| error.to_string());
+                    let result = WindowsTerminal::add_theme(std::slice::from_ref(theme))
+                        .map_err(|error| error.to_string());
 
                     worker_spinner.finish_and_clear();
 
