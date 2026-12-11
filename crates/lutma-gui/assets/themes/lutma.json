@@ -1,0 +1,27 @@
+{
+  "name": "Lutma",
+  "light": {
+    "background": { "default": "#F9E8AD", "muted": "#F3E1B9" },
+    "foreground": { "default": "#322416", "muted": "#6B573B", "bright": "#21170F" },
+    "primary":    { "default": "#DCB752", "muted": "#EAD39A", "bright": "#CFA33E" },
+    "accent":     { "default": "#146E65", "muted": "#D5F6F2", "bright": "#26998E" },
+    "warn":       { "default": "#8A5619", "muted": "#FAE8D7", "bright": "#B16F23" },
+    "error":      { "default": "#B7191C", "muted": "#FFE4E0", "bright": "#E62C2C" },
+    "info":       { "default": "#296898", "muted": "#DBEEFE", "bright": "#1F86CD" },
+    "success":    { "default": "#206F38", "muted": "#DEF1E1", "bright": "#319751" },
+    "on_primary": "#322416",
+    "border": "#96784D"
+  },
+  "dark": {
+    "background": { "default": "#21170F", "muted": "#302216" },
+    "foreground": { "default": "#F5E5C9", "muted": "#C8AF90", "bright": "#FFF4DC" },
+    "primary":    { "default": "#DCB752", "muted": "#49351B", "bright": "#E8C875" },
+    "accent":     { "default": "#59D9CC", "muted": "#082A26", "bright": "#ACECE6" },
+    "warn":       { "default": "#E99F50", "muted": "#3A230B", "bright": "#FFBF81" },
+    "error":      { "default": "#F98F84", "muted": "#3E1F1B", "bright": "#FEBAB2" },
+    "info":       { "default": "#79B8ED", "muted": "#112B40", "bright": "#A8D3F9" },
+    "success":    { "default": "#68CA80", "muted": "#15301B", "bright": "#7FE998" },
+    "on_primary": "#322416",
+    "border": "#957C59"
+  }
+}
