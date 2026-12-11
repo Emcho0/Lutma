@@ -1,4 +1,4 @@
-use super::{Theme, ThemeManager, ThemeResult};
+use super::{Theme, ThemeManager, ThemeRegistry, ThemeResult};
 use serde_json::Value;
 use std::env;
 use std::io;
@@ -92,5 +92,26 @@ impl ThemeManager for WindowsTerminal {
         } else {
             Err("Invalid theme format".into())
         }
+    }
+    fn list_themes(installed_only: bool) -> ThemeResult<Vec<(Theme, bool)>> {
+        let registry = ThemeRegistry::load()?;
+        let mut themes = Vec::new();
+
+        for theme in registry.themes {
+            if theme.app_port != "wt" {
+                continue;
+            }
+
+            let path =
+                Self::resolve_fragment_path(&theme).ok_or("Failed to resolve fragment path")?;
+
+            let installed = path.is_file();
+
+            if !installed_only || installed {
+                themes.push((theme, installed));
+            }
+        }
+
+        Ok(themes)
     }
 }

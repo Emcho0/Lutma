@@ -53,6 +53,18 @@ impl Theme {
     pub fn id(&self) -> String {
         format!("{}-{}", self.theme_name, self.theme_variant)
     }
+    /// Returns the theme name and variant as a display name.
+    pub fn display_name(&self) -> String {
+        format!("{} {}", self.theme_name, self.theme_variant)
+    }
+
+    pub fn app_name(&self) -> &str {
+        &self.app_name
+    }
+
+    pub fn app_port(&self) -> &str {
+        &self.app_port
+    }
 }
 
 pub type ThemeResult<T> = Result<T, Box<dyn Error>>;
@@ -62,4 +74,5 @@ pub trait ThemeManager {
     fn apply_theme(themes: &[Theme]) -> ThemeResult<()>;
     fn remove_theme(themes: &[Theme]) -> ThemeResult<()>;
     fn fetch_theme(theme: &Theme) -> ThemeResult<serde_json::Value>;
+    fn list_themes(installed_only: bool) -> ThemeResult<Vec<(Theme, bool)>>;
 }

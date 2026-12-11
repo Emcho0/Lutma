@@ -35,6 +35,11 @@ enum ThemeCommands {
         #[arg(value_name = "THEME[:VARIANT]", required = true)]
         themes: Vec<String>,
     },
+    /// List available or installed themes
+    List {
+        #[arg(long)]
+        installed: bool,
+    },
 }
 
 #[derive(Parser)]
@@ -67,6 +72,15 @@ fn main() -> ExitCode {
             ThemeCommands::Remove { themes } => {
                 eprintln!("Removal pending: {themes:?}");
                 ExitCode::FAILURE
+            }
+            ThemeCommands::List { installed } => {
+                match commands::theme::list::list(app.as_deref(), installed) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("Error: {error}");
+                        ExitCode::FAILURE
+                    }
+                }
             }
         },
     }
