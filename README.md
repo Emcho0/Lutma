@@ -12,32 +12,6 @@ There are tools that can do the same things as Lutma, but separately. You need t
 **It is just that simple:**
 Extend `Lutma` your way - no need to install separate tools when the same functionality can be provided through Lutma's modules.
 
-## Project goals
-
-- Reduce the redundancy of installing multiple tools to achieve the same result as Lutma.
-- Provide a high-quality user experience.
-
-## Project anti-goals
-
-Not yet formally defined, as Lutma is still in its early stages of development.
-
-## Project status
-
-Currently in the early stages of developing basic CLI commands.
-
-### Currently works
-
-- Adding and subtracting numbers — intentionally implemented as a simple proof of concept to explore Clap and its features.
-
-### Planned
-
-- Support for community modules
-- Removable modules
-- GUI support for easier access (it will include app ratings, user reviews and so much more)
-
-### Not planned
-- Adding complex modules that don't fit within the scope of this project
-
 ## Installation and usage
 
 Installation and usage instructions will be available once the modules work as intended, rather than relying on mock implementations.
